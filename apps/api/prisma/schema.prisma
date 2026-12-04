@@ -1,0 +1,23 @@
+// Rust-free Prisma client + pg driver adapter (see src/prisma/prisma.service.ts).
+// DATABASE_URL  -> Neon *pooled* URL, used by the running API.
+// DIRECT_URL    -> Neon *direct* URL (no "-pooler"), used by `prisma migrate`.
+// Locally both can be the same URL.
+generator client {
+  provider   = "prisma-client-js"
+  engineType = "client"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+// Foundation model. The auth section extends this; feature sections add their own models.
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
