@@ -1,60 +1,84 @@
 import type { Metadata } from 'next';
-import AppBar from '@mui/material/AppBar';
+import BarChartRounded from '@mui/icons-material/BarChartRounded';
+import EventAvailableRounded from '@mui/icons-material/EventAvailableRounded';
+import PeopleAltRounded from '@mui/icons-material/PeopleAltRounded';
+import StickyNote2Rounded from '@mui/icons-material/StickyNote2Rounded';
+import ViewKanbanRounded from '@mui/icons-material/ViewKanbanRounded';
+import WorkOutlineRounded from '@mui/icons-material/WorkOutlineRounded';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Container from '@mui/material/Container';
 import Stack from '@mui/material/Stack';
-import Toolbar from '@mui/material/Toolbar';
 import Typography from '@mui/material/Typography';
 import {
   AnimatedTitle,
   AutoSlider,
+  CtaBand,
+  Faq,
   FeatureCard,
   PipelineBoard,
   Reveal,
   Section,
+  SiteFooter,
+  SiteHeader,
   StatCard,
   StatusChip,
+  Steps,
   demoStages,
   demoStats,
 } from '@jobtrack/ui';
-import { SystemStatus } from '@/components/SystemStatus';
+import { faqs, footerGroups, navLinks, steps } from '@/lib/content';
+import { site } from '@/lib/site';
+export const metadata: Metadata = { alternates: { canonical: '/' } };
 const features = [
   {
+    icon: <ViewKanbanRounded />,
     title: 'Pipeline board',
     body: 'Move each role from wishlist to offer and see where it stands.',
   },
   {
+    icon: <WorkOutlineRounded />,
     title: 'Application records',
     body: 'Keep the company, role, link, salary range and dates together.',
   },
-  { title: 'Contacts', body: 'Save the recruiter or hiring manager next to the application.' },
-  { title: 'Notes', body: 'Write down what was said while the conversation is still fresh.' },
   {
+    icon: <PeopleAltRounded />,
+    title: 'Contacts',
+    body: 'Save the recruiter or hiring manager next to the application.',
+  },
+  {
+    icon: <StickyNote2Rounded />,
+    title: 'Notes',
+    body: 'Write down what was said while the conversation is still fresh.',
+  },
+  {
+    icon: <EventAvailableRounded />,
     title: 'Follow-ups',
     body: 'Set a date to check back so quiet applications are not forgotten.',
   },
-  { title: 'Dashboard', body: 'Count applications, interviews and offers at a glance.' },
+  {
+    icon: <BarChartRounded />,
+    title: 'Dashboard',
+    body: 'Count applications, interviews and offers at a glance.',
+  },
 ];
-export const metadata: Metadata = { alternates: { canonical: '/' } };
+const faqData = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((item) => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: { '@type': 'Answer', text: item.answer },
+  })),
+};
 export default function HomePage() {
   return (
-    <>
-      <AppBar>
-        <Container>
-          <Toolbar variant="dense" disableGutters sx={{ gap: 1 }}>
-            <Typography variant="h6" component="span" sx={{ flexGrow: 1 }}>
-              JobTrack
-            </Typography>
-            <Button href="#features" color="secondary" size="small">
-              Features
-            </Button>
-            <Button href="#stages" color="secondary" size="small">
-              Stages
-            </Button>
-          </Toolbar>
-        </Container>
-      </AppBar>
+    <Box id="top">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqData).replace(/</g, '\\u003c') }}
+      />
+      <SiteHeader name={site.name} links={navLinks} />
       <main>
         <Container
           sx={{
@@ -72,11 +96,11 @@ export default function HomePage() {
               One organised place for your job search, so no deadline or follow-up slips past.
             </Typography>
             <Stack direction="row" useFlexGap spacing={1} sx={{ mt: 2.5, flexWrap: 'wrap' }}>
-              <Button href="#features" variant="contained" size="large">
-                See the features
+              <Button href="#how" variant="contained" size="large">
+                See how it works
               </Button>
-              <Button href="#stages" variant="outlined" color="secondary" size="large">
-                View the stages
+              <Button href="#features" variant="outlined" color="secondary" size="large">
+                Explore features
               </Button>
             </Stack>
           </Box>
@@ -92,6 +116,13 @@ export default function HomePage() {
               <FeatureCard key={feature.title} {...feature} />
             ))}
           </AutoSlider>
+        </Section>
+        <Section
+          id="how"
+          title="How it works"
+          intro="Three habits that keep a job search under control."
+        >
+          <Steps steps={steps} />
         </Section>
         <Section
           id="stages"
@@ -117,23 +148,30 @@ export default function HomePage() {
             ))}
           </Stack>
         </Section>
+        <Section id="faq" title="Questions and answers">
+          <Faq items={faqs} />
+        </Section>
+        <CtaBand
+          title="Follow the build"
+          body="JobTrack is a work in progress. The code is public if you want to see each section arrive."
+          action={
+            <Button
+              href="https://github.com/echocode1/jobtrack"
+              variant="contained"
+              color="secondary"
+              size="large"
+            >
+              View the code
+            </Button>
+          }
+        />
       </main>
-      <Box component="footer" sx={{ borderTop: 1, borderColor: 'divider', py: 2 }}>
-        <Container
-          sx={{
-            display: 'flex',
-            flexWrap: 'wrap',
-            gap: 1.5,
-            justifyContent: 'space-between',
-            alignItems: 'center',
-          }}
-        >
-          <Typography variant="body2" color="text.secondary">
-            JobTrack, built by Dev John
-          </Typography>
-          <SystemStatus />
-        </Container>
-      </Box>
-    </>
+      <SiteFooter
+        name={site.name}
+        summary="A job application tracker that keeps your whole search in one place."
+        groups={footerGroups}
+        note="Built by Dev John"
+      />
+    </Box>
   );
 }

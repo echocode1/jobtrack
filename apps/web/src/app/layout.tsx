@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
+import InitColorSchemeScript from '@mui/material/InitColorSchemeScript';
 import { brand } from '@jobtrack/ui/tokens';
 import { site } from '@/lib/site';
 import { Providers } from './providers';
@@ -51,6 +52,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <body>
+        <InitColorSchemeScript attribute="data-mui-color-scheme" defaultMode="system" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

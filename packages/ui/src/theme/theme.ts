@@ -8,11 +8,12 @@ declare module '@mui/material/styles' {
 declare module '@mui/material/Paper' {
   interface PaperPropsVariantOverrides {
     sunken: true;
+    accent: true;
   }
 }
 const font = '"Plus Jakarta Sans Variable", system-ui, -apple-system, "Segoe UI", sans-serif';
 export const theme = createTheme({
-  cssVariables: true,
+  cssVariables: { colorSchemeSelector: 'data-mui-color-scheme' },
   colorSchemes: {
     light: {
       palette: {
@@ -108,6 +109,14 @@ export const theme = createTheme({
       styleOverrides: { root: { backgroundImage: 'none' } },
       variants: [
         {
+          props: { variant: 'accent' },
+          style: ({ theme: t }) => ({
+            background: t.vars.palette.primary.main,
+            color: t.vars.palette.primary.contrastText,
+            borderRadius: 16,
+          }),
+        },
+        {
           props: { variant: 'sunken' },
           style: ({ theme: t }) => ({ background: t.vars.palette.background.sunken }),
         },
@@ -132,6 +141,25 @@ export const theme = createTheme({
     },
     MuiToolbar: { styleOverrides: { dense: { minHeight: 56 } } },
     MuiChip: { styleOverrides: { root: { fontWeight: 600, borderRadius: 6 } } },
+    MuiIconButton: { styleOverrides: { root: { borderRadius: 8 } } },
+    MuiAccordion: {
+      defaultProps: { disableGutters: true, elevation: 0 },
+      styleOverrides: {
+        root: ({ theme: t }) => ({
+          background: t.vars.palette.background.paper,
+          border: `1px solid ${t.vars.palette.divider}`,
+          borderRadius: 10,
+          '&::before': { display: 'none' },
+          '& + &': { marginTop: 8 },
+          '&:first-of-type, &:last-of-type': { borderRadius: 10 },
+        }),
+      },
+    },
+    MuiAccordionSummary: {
+      styleOverrides: { root: { minHeight: 48 }, content: { margin: '10px 0' } },
+    },
+    MuiAccordionDetails: { styleOverrides: { root: { paddingTop: 0 } } },
+    MuiDrawer: { styleOverrides: { paper: { width: 248, padding: 8 } } },
     MuiLink: { defaultProps: { underline: 'hover', color: 'inherit' } },
     MuiTypography: { styleOverrides: { gutterBottom: { marginBottom: 8 } } },
   },
