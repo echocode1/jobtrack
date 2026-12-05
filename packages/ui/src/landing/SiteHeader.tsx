@@ -23,10 +23,12 @@ export function SiteHeader({
   name,
   links,
   action,
+  menuLinks = [],
 }: {
   name: string;
   links: readonly NavLink[];
   action?: ReactNode;
+  menuLinks?: readonly NavLink[];
 }) {
   const [open, setOpen] = useState(false);
   return (
@@ -54,13 +56,13 @@ export function SiteHeader({
             >
               <MenuRounded fontSize="small" />
             </IconButton>
-            {action && <Box sx={{ display: { xs: 'none', sm: 'block' }, ml: 0.5 }}>{action}</Box>}
+            {action && <Box sx={{ ml: 0.5 }}>{action}</Box>}
           </Toolbar>
         </Paper>
       </Container>
       <Drawer anchor="right" open={open} onClose={() => setOpen(false)}>
         <List component="nav" aria-label="Mobile">
-          {links.map((link) => (
+          {[...links, ...menuLinks].map((link) => (
             <ListItemButton
               key={link.href}
               component="a"

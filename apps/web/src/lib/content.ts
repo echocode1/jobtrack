@@ -3,7 +3,6 @@ export const navLinks = [
   { label: 'How it works', href: '#workflow' },
   { label: 'FAQ', href: '#faq' },
 ] as const;
-
 export const steps = [
   {
     tab: '1. Add',
@@ -36,37 +35,36 @@ export const steps = [
     ],
   },
 ] as const;
-
 export const faqs = [
   {
-    question: 'Can I create an account yet?',
-    answer: 'Not yet. JobTrack is being built section by section, and sign up is the next part.',
-  },
-  {
-    question: 'Are the numbers on this page real?',
+    question: 'What can I do today?',
     answer:
-      'No. The pipeline and the counts are sample data that show how the tracker is meant to look.',
+      'Create an account and log in to your dashboard. Adding and tracking applications arrives in the next update.',
   },
   {
     question: 'Which stages can an application be in?',
     answer: 'Wishlist, applied, interview, offer and rejected.',
   },
   {
-    question: 'Does it have a dark theme?',
-    answer: 'Yes. Use the theme button in the header to pick light, dark or your device setting.',
+    question: 'Are the numbers on this page real?',
+    answer: 'No. The companies, people and numbers in the previews are sample data.',
   },
   {
-    question: 'What is it built with?',
-    answer: 'Next.js and Material UI on the web, NestJS for the API, and Prisma with PostgreSQL.',
+    question: 'Can I use it on my phone?',
+    answer: 'Yes. The pages adjust to small screens, and you can choose a light or dark theme.',
+  },
+  {
+    question: 'How is my password stored?',
+    answer: 'Only as a one-way hash. The password itself is never saved.',
   },
 ] as const;
 export const footerGroups = [
-  { title: 'Page', links: navLinks },
+  { title: 'Product', links: navLinks },
   {
-    title: 'Project',
+    title: 'Account',
     links: [
-      { label: 'Source on GitHub', href: 'https://github.com/echocode1/jobtrack' },
-      { label: "Dev John's portfolio", href: 'https://johnportfolio-major.vercel.app/' },
+      { label: 'Sign up', href: '/signup' },
+      { label: 'Log in', href: '/login' },
     ],
   },
 ] as const;

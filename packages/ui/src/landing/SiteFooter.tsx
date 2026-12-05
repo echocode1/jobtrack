@@ -1,4 +1,5 @@
 'use client';
+import type { ReactNode } from 'react';
 import Box from '@mui/material/Box';
 import Container from '@mui/material/Container';
 import Link from '@mui/material/Link';
@@ -19,7 +20,7 @@ export function SiteFooter({
   name: string;
   summary: string;
   groups: readonly FooterGroup[];
-  note: string;
+  note: ReactNode;
 }) {
   return (
     <Paper component="footer" variant="ink" square sx={{ mt: 3, py: 5, borderRadius: 0 }}>

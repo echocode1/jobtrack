@@ -5,6 +5,18 @@ export interface Env {
   DIRECT_URL?: string;
   JWT_SECRET: string;
   JWT_EXPIRES_IN: string;
+  APP_URL?: string;
+  MAIL_FROM?: string;
+  SMTP_HOST?: string;
+  SMTP_PORT: number;
+  SMTP_SECURE: boolean;
+  SMTP_USER?: string;
+  SMTP_PASS?: string;
+}
+
+function optional(raw: Record<string, unknown>, key: string): string | undefined {
+  const value = raw[key];
+  return typeof value === 'string' && value.trim() ? value.trim() : undefined;
 }
 
 function required(raw: Record<string, unknown>, key: string): string {
@@ -27,6 +39,9 @@ export function validateEnv(raw: Record<string, unknown>): Env {
   if (jwtSecret.length < 16) {
     throw new Error('JWT_SECRET must be at least 16 characters');
   }
+  const smtpPort = Number(raw.SMTP_PORT || 587);
+  if (!Number.isInteger(smtpPort) || smtpPort <= 0)
+    throw new Error('SMTP_PORT must be a positive integer');
 
   return {
     PORT: port,
@@ -35,5 +50,12 @@ export function validateEnv(raw: Record<string, unknown>): Env {
     DIRECT_URL: raw.DIRECT_URL ? String(raw.DIRECT_URL) : undefined,
     JWT_SECRET: jwtSecret,
     JWT_EXPIRES_IN: String(raw.JWT_EXPIRES_IN ?? '7d'),
+    APP_URL: optional(raw, 'APP_URL'),
+    MAIL_FROM: optional(raw, 'MAIL_FROM'),
+    SMTP_HOST: optional(raw, 'SMTP_HOST'),
+    SMTP_PORT: smtpPort,
+    SMTP_SECURE: String(raw.SMTP_SECURE ?? '').toLowerCase() === 'true',
+    SMTP_USER: optional(raw, 'SMTP_USER'),
+    SMTP_PASS: optional(raw, 'SMTP_PASS'),
   };
 }

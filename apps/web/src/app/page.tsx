@@ -1,13 +1,15 @@
 import type { Metadata } from 'next';
-import ArrowDownwardRounded from '@mui/icons-material/ArrowDownwardRounded';
-import GitHub from '@mui/icons-material/GitHub';
+import ArrowForwardRounded from '@mui/icons-material/ArrowForwardRounded';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
+import Link from '@mui/material/Link';
 import { Bento, CtaBand, Faq, Hero, Section, SiteFooter, SiteHeader, Workflow } from '@jobtrack/ui';
 import { faqs, footerGroups, navLinks, steps } from '@/lib/content';
 import { site } from '@/lib/site';
+import { ROUTES } from '@/lib/routes';
+import { ButtonLink } from '@/components/ButtonLink';
+import { HeaderActions } from '@/features/auth/HeaderActions';
 export const metadata: Metadata = { alternates: { canonical: '/' } };
-const repo = 'https://github.com/echocode1/jobtrack';
 const faqData = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
@@ -27,11 +29,8 @@ export default function HomePage() {
       <SiteHeader
         name={site.name}
         links={navLinks}
-        action={
-          <Button href={repo} variant="contained" size="small" startIcon={<GitHub />}>
-            Code
-          </Button>
-        }
+        menuLinks={[{ label: 'Log in', href: ROUTES.login }]}
+        action={<HeaderActions />}
       />
       <main>
         <Hero
@@ -39,16 +38,16 @@ export default function HomePage() {
           body="Keep every role, contact, note and follow-up in one clear workspace, from the first wishlist to the signed offer."
           actions={
             <>
-              <Button
-                href="#workflow"
+              <ButtonLink
+                href={ROUTES.signUp}
                 variant="contained"
                 size="large"
-                endIcon={<ArrowDownwardRounded />}
+                endIcon={<ArrowForwardRounded />}
               >
+                Get started
+              </ButtonLink>
+              <Button href="#workflow" variant="outlined" color="secondary" size="large">
                 See how it works
-              </Button>
-              <Button href="#features" variant="outlined" color="secondary" size="large">
-                Explore features
               </Button>
             </>
           }
@@ -56,7 +55,7 @@ export default function HomePage() {
         <Section
           id="features"
           title="Everything about a role, where you need it"
-          intro="A preview of what is being built. The companies, people and numbers are sample data."
+          intro="A preview of your workspace. The companies, people and numbers are sample data."
         >
           <Bento />
         </Section>
@@ -67,27 +66,22 @@ export default function HomePage() {
         >
           <Workflow steps={steps} />
         </Section>
-        <Section
-          id="faq"
-          split
-          title="Questions, answered"
-          intro="What works today and what is still on the way."
-        >
+        <Section id="faq" split title="Questions, answered" intro="What to know before you start.">
           <Faq items={faqs} />
         </Section>
         <CtaBand
-          title="Watch JobTrack take shape"
-          body="Accounts and live tracking are the next parts being built. Every section lands in the public repository."
+          title="Start organising your job search"
+          body="Create your account and give every application a place."
           action={
-            <Button
-              href={repo}
+            <ButtonLink
+              href={ROUTES.signUp}
               variant="contained"
               color="secondary"
               size="large"
-              startIcon={<GitHub />}
+              endIcon={<ArrowForwardRounded />}
             >
-              View the code
-            </Button>
+              Get started
+            </ButtonLink>
           }
         />
       </main>
@@ -95,7 +89,14 @@ export default function HomePage() {
         name={site.name}
         summary="A job application tracker that keeps your whole search in one place."
         groups={footerGroups}
-        note="Built by Dev John"
+        note={
+          <>
+            Built by{' '}
+            <Link href="https://johnportfolio-major.vercel.app/" target="_blank" rel="noopener">
+              Dev John
+            </Link>
+          </>
+        }
       />
     </Box>
   );

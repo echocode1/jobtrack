@@ -6,6 +6,7 @@ export * from './landing/Bento';
 export * from './landing/CtaBand';
 export * from './landing/Faq';
 export * from './landing/Hero';
+export * from './landing/Logo';
 export * from './landing/Section';
 export * from './landing/SiteFooter';
 export * from './landing/SiteHeader';

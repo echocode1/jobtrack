@@ -1,9 +1,6 @@
 import axios, { type AxiosInstance } from 'axios';
 import type { ApiError } from '@jobtrack/types';
-
 let instance: AxiosInstance | null = null;
-
-/** Thrown for every failed request so callers deal with one error shape. */
 export class ApiRequestError extends Error {
   constructor(
     message: string,
@@ -14,32 +11,30 @@ export class ApiRequestError extends Error {
     this.name = 'ApiRequestError';
   }
 }
-
 export interface HttpOptions {
   baseURL?: string;
-  /** Return the current access token (or null). Called before every request. */
   getToken?: () => string | null;
+  onUnauthorized?: () => void;
 }
-
-export function createHttp({ baseURL, getToken }: HttpOptions = {}): AxiosInstance {
+export function createHttp({ baseURL, getToken, onUnauthorized }: HttpOptions = {}): AxiosInstance {
   const http = axios.create({
     baseURL: baseURL ?? process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:4000/api',
     timeout: 15_000,
     headers: { 'Content-Type': 'application/json' },
   });
-
   http.interceptors.request.use((config) => {
     const token = getToken?.();
     if (token) config.headers.Authorization = `Bearer ${token}`;
     return config;
   });
-
   http.interceptors.response.use(
-    (response) => response,
+    (r) => r,
     (error: unknown) => {
       if (axios.isAxiosError<ApiError>(error)) {
+        if (error.response?.status === 401 && getToken?.()) onUnauthorized?.();
         throw new ApiRequestError(
-          error.response?.data?.message ?? error.message,
+          error.response?.data?.message ??
+            'Could not reach the server. Check your connection and try again.',
           error.response?.status ?? 0,
           error.response?.data?.details,
         );
@@ -47,16 +42,12 @@ export function createHttp({ baseURL, getToken }: HttpOptions = {}): AxiosInstan
       throw error;
     },
   );
-
   return http;
 }
-
-/** Shared singleton used by the service functions. Call `configureHttp` once at app start to customise. */
 export function configureHttp(options: HttpOptions): AxiosInstance {
   instance = createHttp(options);
   return instance;
 }
-
 export function getHttp(): AxiosInstance {
   instance ??= createHttp();
   return instance;
