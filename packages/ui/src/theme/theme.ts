@@ -245,6 +245,41 @@ export const theme = createTheme({
       styleOverrides: { root: { minHeight: 56 }, content: { margin: '14px 0' } },
     },
     MuiAccordionDetails: { styleOverrides: { root: { paddingTop: 0 } } },
+    MuiTextField: { defaultProps: { fullWidth: true } },
+    MuiOutlinedInput: {
+      styleOverrides: {
+        root: ({ theme: t }) => ({ backgroundColor: t.vars.palette.background.paper }),
+        // Browsers paint autofilled and suggested values blue. An inset shadow covers that
+        // with the normal field colour; error borders are not affected.
+        input: ({ theme: t }) => ({
+          '&:-webkit-autofill, &:-webkit-autofill:hover, &:-webkit-autofill:focus, &:autofill': {
+            WebkitBoxShadow: `0 0 0 100px ${t.vars.palette.background.paper} inset`,
+            WebkitTextFillColor: t.vars.palette.text.primary,
+            caretColor: t.vars.palette.text.primary,
+            borderRadius: 'inherit',
+            transition: 'background-color 999999s ease-out',
+          },
+        }),
+      },
+    },
+    MuiListItemButton: {
+      styleOverrides: {
+        root: ({ theme: t }) => ({
+          borderRadius: 10,
+          paddingBlock: 6,
+          marginBottom: 2,
+          '&.Mui-selected, &.Mui-selected:hover': {
+            backgroundColor: t.vars.palette.primary.light,
+            color: t.vars.palette.text.primary,
+          },
+        }),
+      },
+    },
+    MuiListItemIcon: { styleOverrides: { root: { minWidth: 34, color: 'inherit' } } },
+    MuiDialog: {
+      styleOverrides: { paper: { borderRadius: 16, margin: 16, width: 'calc(100% - 32px)' } },
+    },
+    MuiDialogActions: { styleOverrides: { root: { padding: '8px 24px 20px' } } },
     MuiDrawer: { styleOverrides: { paper: { width: 264, padding: 12 } } },
   },
 });

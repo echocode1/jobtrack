@@ -8,6 +8,8 @@ export interface ApiResponse<T> {
 export interface ApiError {
   success: false;
   statusCode: number;
+  /** Stable machine-readable reason, such as DATABASE_UNREACHABLE. */
+  code?: string;
   message: string;
   details?: unknown;
 }

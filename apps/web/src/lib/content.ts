@@ -39,7 +39,7 @@ export const faqs = [
   {
     question: 'What can I do today?',
     answer:
-      'Create an account and log in to your dashboard. Adding and tracking applications arrives in the next update.',
+      'Track applications through every stage, keep notes and contacts, schedule follow-ups and manage your account.',
   },
   {
     question: 'Which stages can an application be in?',

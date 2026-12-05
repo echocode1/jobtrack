@@ -1,4 +1,5 @@
 'use client';
+import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import { ButtonLink } from '@/components/ButtonLink';
 import { ROUTES } from '@/lib/routes';
@@ -11,9 +12,11 @@ export function HeaderActions() {
     </ButtonLink>
   ) : (
     <Stack direction="row" spacing={0.5}>
-      <ButtonLink href={ROUTES.login} color="secondary" size="small">
-        Log in
-      </ButtonLink>
+      <Box sx={{ display: { xs: 'none', sm: 'block' } }}>
+        <ButtonLink href={ROUTES.login} color="secondary" size="small">
+          Log in
+        </ButtonLink>
+      </Box>
       <ButtonLink href={ROUTES.signUp} variant="contained" size="small">
         Get started
       </ButtonLink>

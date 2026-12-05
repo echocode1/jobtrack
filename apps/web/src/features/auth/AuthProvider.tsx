@@ -19,6 +19,7 @@ interface State {
   login: (v: LoginInput) => Promise<void>;
   signUp: (v: SignUpInput) => Promise<void>;
   logout: () => void;
+  updateUser: (user: AuthUser) => void;
   retry: () => void;
 }
 const C = createContext<State | null>(null);
@@ -35,7 +36,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [qc]);
   useEffect(() => {
     configureHttp({
-      baseURL: process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:4000/api',
       getToken,
       onUnauthorized: logout,
     });
@@ -76,6 +76,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       user,
       status,
       logout,
+      updateUser: setUser,
       login: async (v) => complete(await authService.login(v)),
       signUp: async (v) => complete(await authService.signUp(v)),
       retry: () => setAttempt((n) => n + 1),

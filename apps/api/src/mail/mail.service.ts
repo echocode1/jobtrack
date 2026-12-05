@@ -55,6 +55,16 @@ export class MailService {
       if (info.rejected?.length)
         throw new Error(`SMTP refused recipient: ${info.response ?? 'no reason given'}`);
       this.logger.log(`Email to ${MASKED(message.to)} accepted by ${host}:${port}`);
+    } catch (error) {
+      const code = (error as { code?: string }).code ?? 'UNKNOWN';
+      const reason = error instanceof Error ? error.message : String(error);
+      const hint =
+        code === 'EAUTH'
+          ? 'Check SMTP_USER and SMTP_PASS (Brevo SMTP login and SMTP key).'
+          : ['ETIMEDOUT', 'ECONNECTION', 'ECONNREFUSED', 'ESOCKET'].includes(code)
+            ? 'Could not connect. On Render use SMTP_PORT=2525.'
+            : 'Check that MAIL_FROM is a verified sender.';
+      throw new Error(`SMTP ${host}:${port} failed (${code}). ${hint} Server said: ${reason}`);
     } finally {
       transport.close();
     }

@@ -1,3 +1,6 @@
+import { AccountModule } from './account/account';
+import { ApplicationsModule } from './applications/applications.module';
+import { ContactsModule } from './contacts/contacts';
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { APP_GUARD } from '@nestjs/core';
@@ -15,6 +18,9 @@ import { AuthModule } from './auth/auth.module';
     PrismaModule,
     HealthModule,
     AuthModule,
+    ApplicationsModule,
+    ContactsModule,
+    AccountModule,
     // Add feature modules here, one folder per domain (auth, applications, ...)
   ],
   providers: [{ provide: APP_GUARD, useClass: ThrottlerGuard }],

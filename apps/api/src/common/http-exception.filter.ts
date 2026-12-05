@@ -1,37 +1,37 @@
-import {
-  Catch,
-  HttpException,
-  HttpStatus,
-  type ArgumentsHost,
-  type ExceptionFilter,
-} from '@nestjs/common';
+import { Catch, Logger, type ArgumentsHost, type ExceptionFilter } from '@nestjs/common';
 import type { ApiError } from '@jobtrack/types';
-import type { Response } from 'express';
+import type { Request, Response } from 'express';
+import { randomUUID } from 'node:crypto';
+import { describeError } from './describe-error';
 
-/** Turns every thrown error into the shared ApiError shape. */
+/** Turns every thrown error into the shared ApiError shape, and logs what actually happened. */
 @Catch()
 export class HttpExceptionFilter implements ExceptionFilter {
-  catch(exception: unknown, host: ArgumentsHost) {
-    const res = host.switchToHttp().getResponse<Response>();
-    const statusCode =
-      exception instanceof HttpException ? exception.getStatus() : HttpStatus.INTERNAL_SERVER_ERROR;
+  private readonly logger = new Logger('ApiError');
 
-    let message = 'Internal server error';
-    let details: unknown;
-    if (exception instanceof HttpException) {
-      const body = exception.getResponse();
-      if (typeof body === 'string') {
-        message = body;
-      } else {
-        const obj = body as { message?: string | string[] };
-        message = Array.isArray(obj.message)
-          ? 'Validation failed'
-          : (obj.message ?? exception.message);
-        if (Array.isArray(obj.message)) details = obj.message;
-      }
+  catch(exception: unknown, host: ArgumentsHost) {
+    const http = host.switchToHttp();
+    const req = http.getRequest<Request>();
+    const { statusCode, code, message, details } = describeError(exception);
+    const reference = statusCode >= 500 ? randomUUID().slice(0, 8) : undefined;
+    // Path only: query strings and bodies can hold passwords or tokens.
+    const line = `${req.method} ${req.path} -> ${statusCode} ${code}`;
+
+    if (reference) {
+      const cause = exception instanceof Error ? exception.stack : String(exception);
+      this.logger.error(`[ref ${reference}] ${line}`, cause);
+    } else {
+      const why = Array.isArray(details) ? details.join('; ') : message;
+      this.logger.warn(`${line}: ${why}`);
     }
 
-    const payload: ApiError = { success: false, statusCode, message, details };
-    res.status(statusCode).json(payload);
+    const payload: ApiError = {
+      success: false,
+      statusCode,
+      code,
+      message: reference ? `${message} (ref ${reference})` : message,
+      details,
+    };
+    http.getResponse<Response>().status(statusCode).json(payload);
   }
 }
