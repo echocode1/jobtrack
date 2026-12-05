@@ -2,7 +2,9 @@
 import Box from '@mui/material/Box';
 import Container from '@mui/material/Container';
 import Link from '@mui/material/Link';
+import Paper from '@mui/material/Paper';
 import Typography from '@mui/material/Typography';
+import { Logo } from './Logo';
 import type { NavLink } from './SiteHeader';
 export interface FooterGroup {
   title: string;
@@ -20,7 +22,7 @@ export function SiteFooter({
   note: string;
 }) {
   return (
-    <Box component="footer" sx={{ borderTop: 1, borderColor: 'divider', mt: 3, py: 3 }}>
+    <Paper component="footer" variant="ink" square sx={{ mt: 3, py: 5, borderRadius: 0 }}>
       <Container
         sx={{
           display: 'grid',
@@ -29,10 +31,8 @@ export function SiteFooter({
         }}
       >
         <Box sx={{ gridColumn: { xs: '1 / -1', md: 'auto' }, maxWidth: 360 }}>
-          <Typography variant="h6" component="p">
-            {name}
-          </Typography>
-          <Typography variant="body2" color="text.secondary">
+          <Logo name={name} />
+          <Typography variant="body2" sx={{ opacity: 0.72, mt: 1 }}>
             {summary}
           </Typography>
         </Box>
@@ -43,17 +43,17 @@ export function SiteFooter({
             </Typography>
             {group.links.map((link) => (
               <Typography key={link.href} variant="body2" sx={{ py: 0.25 }}>
-                <Link href={link.href} color="text.secondary">
+                <Link href={link.href} sx={{ opacity: 0.72 }}>
                   {link.label}
                 </Link>
               </Typography>
             ))}
           </Box>
         ))}
-        <Typography variant="caption" color="text.secondary" sx={{ gridColumn: '1 / -1' }}>
+        <Typography variant="caption" sx={{ opacity: 0.72, gridColumn: '1 / -1' }}>
           {note}
         </Typography>
       </Container>
-    </Box>
+    </Paper>
   );
 }

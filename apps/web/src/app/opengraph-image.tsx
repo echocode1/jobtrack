@@ -21,7 +21,7 @@ export default function OpenGraphImage() {
       <div style={{ display: 'flex', width: 120, height: 14, background: brand.orange }} />
       <div style={{ display: 'flex', fontSize: 96, marginTop: 36 }}>{site.name}</div>
       <div style={{ display: 'flex', fontSize: 44, color: brand.grey }}>
-        Every application, from wishlist to offer
+        Run your job search like a pipeline
       </div>
     </div>,
     size,

@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import MenuRounded from '@mui/icons-material/MenuRounded';
 import AppBar from '@mui/material/AppBar';
 import Box from '@mui/material/Box';
@@ -11,39 +11,52 @@ import Link from '@mui/material/Link';
 import List from '@mui/material/List';
 import ListItemButton from '@mui/material/ListItemButton';
 import ListItemText from '@mui/material/ListItemText';
+import Paper from '@mui/material/Paper';
 import Toolbar from '@mui/material/Toolbar';
+import { Logo } from './Logo';
 import { ThemeSwitch } from './ThemeSwitch';
 export interface NavLink {
   label: string;
   href: string;
 }
-export function SiteHeader({ name, links }: { name: string; links: readonly NavLink[] }) {
+export function SiteHeader({
+  name,
+  links,
+  action,
+}: {
+  name: string;
+  links: readonly NavLink[];
+  action?: ReactNode;
+}) {
   const [open, setOpen] = useState(false);
   return (
     <AppBar>
       <Container>
-        <Toolbar variant="dense" disableGutters sx={{ gap: 0.5 }}>
-          <Box sx={{ flexGrow: 1 }}>
-            <Link href="#top" underline="none" variant="h6">
-              {name}
-            </Link>
-          </Box>
-          <Box component="nav" aria-label="Main" sx={{ display: { xs: 'none', md: 'flex' } }}>
-            {links.map((link) => (
-              <Button key={link.href} href={link.href} color="secondary" size="small">
-                {link.label}
-              </Button>
-            ))}
-          </Box>
-          <ThemeSwitch />
-          <IconButton
-            aria-label="Open menu"
-            onClick={() => setOpen(true)}
-            sx={{ display: { md: 'none' } }}
-          >
-            <MenuRounded fontSize="small" />
-          </IconButton>
-        </Toolbar>
+        <Paper variant="raised" sx={{ px: 1.5, borderRadius: '14px' }}>
+          <Toolbar variant="dense" disableGutters sx={{ gap: 0.5 }}>
+            <Box sx={{ flexGrow: 1 }}>
+              <Link href="#top" underline="none">
+                <Logo name={name} />
+              </Link>
+            </Box>
+            <Box component="nav" aria-label="Main" sx={{ display: { xs: 'none', md: 'flex' } }}>
+              {links.map((link) => (
+                <Button key={link.href} href={link.href} color="secondary" size="small">
+                  {link.label}
+                </Button>
+              ))}
+            </Box>
+            <ThemeSwitch />
+            <IconButton
+              aria-label="Open menu"
+              onClick={() => setOpen(true)}
+              sx={{ display: { md: 'none' } }}
+            >
+              <MenuRounded fontSize="small" />
+            </IconButton>
+            {action && <Box sx={{ display: { xs: 'none', sm: 'block' }, ml: 0.5 }}>{action}</Box>}
+          </Toolbar>
+        </Paper>
       </Container>
       <Drawer anchor="right" open={open} onClose={() => setOpen(false)}>
         <List component="nav" aria-label="Mobile">

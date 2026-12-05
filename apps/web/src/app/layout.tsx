@@ -5,6 +5,7 @@ import { brand } from '@jobtrack/ui/tokens';
 import { site } from '@/lib/site';
 import { Providers } from './providers';
 import '@fontsource-variable/plus-jakarta-sans';
+import '@fontsource-variable/bricolage-grotesque';
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),

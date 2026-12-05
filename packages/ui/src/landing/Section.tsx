@@ -8,19 +8,29 @@ export interface SectionProps {
   id: string;
   title: string;
   intro?: string;
+  split?: boolean;
   children: ReactNode;
 }
-export function Section({ id, title, intro, children }: SectionProps) {
+export function Section({ id, title, intro, split = false, children }: SectionProps) {
   return (
-    <Box component="section" id={id} sx={{ py: { xs: 3, md: 3.5 } }}>
-      <Container>
-        <AnimatedTitle text={title} />
-        {intro && (
-          <Typography color="text.secondary" sx={{ mt: 0.5, maxWidth: 560 }}>
-            {intro}
-          </Typography>
-        )}
-        <Box sx={{ mt: 2.5, minWidth: 0 }}>{children}</Box>
+    <Box component="section" id={id} sx={{ py: { xs: 4, md: 6 } }}>
+      <Container
+        sx={{
+          display: 'grid',
+          gap: 3,
+          gridTemplateColumns: { xs: 'minmax(0,1fr)', md: split ? '2fr 3fr' : 'minmax(0,1fr)' },
+          alignItems: 'start',
+        }}
+      >
+        <Box sx={{ maxWidth: 620 }}>
+          <AnimatedTitle text={title} />
+          {intro && (
+            <Typography variant="subtitle1" color="text.secondary" sx={{ mt: 1.25 }}>
+              {intro}
+            </Typography>
+          )}
+        </Box>
+        <Box sx={{ minWidth: 0 }}>{children}</Box>
       </Container>
     </Box>
   );

@@ -11,15 +11,15 @@ export interface FaqItem {
 }
 export function Faq({ items }: { items: readonly FaqItem[] }) {
   return (
-    <Box sx={{ maxWidth: 760 }}>
+    <Box>
       {items.map((item, index) => (
-        <Accordion key={item.question}>
+        <Accordion key={item.question} defaultExpanded={index === 0}>
           <AccordionSummary
             expandIcon={<ExpandMoreRounded />}
             id={`faq-${index}`}
             aria-controls={`faq-${index}-answer`}
           >
-            <Typography variant="subtitle2" component="span">
+            <Typography variant="body1" component="span" sx={{ fontWeight: 700 }}>
               {item.question}
             </Typography>
           </AccordionSummary>

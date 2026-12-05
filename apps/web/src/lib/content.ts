@@ -1,23 +1,42 @@
 export const navLinks = [
   { label: 'Features', href: '#features' },
-  { label: 'How it works', href: '#how' },
-  { label: 'Stages', href: '#stages' },
+  { label: 'How it works', href: '#workflow' },
   { label: 'FAQ', href: '#faq' },
 ] as const;
+
 export const steps = [
   {
-    title: 'Add a role',
-    body: 'Save the company, job title and link as soon as a role catches your eye.',
+    tab: '1. Add',
+    title: 'Save a role the moment you find it',
+    body: 'Capture the company, title and link so a good opening does not disappear into your browser tabs.',
+    fields: [
+      { label: 'Company', value: 'Meridian' },
+      { label: 'Role', value: 'Web developer' },
+      { label: 'Stage', value: 'Wishlist' },
+    ],
   },
   {
-    title: 'Move it forward',
-    body: 'Shift it from wishlist to applied, interview and offer as things change.',
+    tab: '2. Move',
+    title: 'Move it forward as things change',
+    body: 'Shift each role from wishlist to applied, interview and offer, or mark it rejected and carry on.',
+    fields: [
+      { label: 'Stage', value: 'Interview' },
+      { label: 'When', value: 'Thursday, 10:00' },
+      { label: 'Contact', value: 'Amara O.' },
+    ],
   },
   {
-    title: 'Follow up on time',
-    body: 'Set a date to check back, with your notes and contacts beside it.',
+    tab: '3. Follow up',
+    title: 'Check back at the right time',
+    body: 'Set a date to follow up and keep your notes beside it, ready for the next conversation.',
+    fields: [
+      { label: 'Follow up', value: 'Tuesday' },
+      { label: 'Note', value: 'Ask about next round' },
+      { label: 'Status', value: 'Waiting for reply' },
+    ],
   },
 ] as const;
+
 export const faqs = [
   {
     question: 'Can I create an account yet?',
