@@ -62,3 +62,9 @@ export interface ChangePasswordInput {
   currentPassword: string;
   newPassword: string;
 }
+export interface CoverLetterInput {
+  background: string;
+}
+export interface CoverLetter {
+  text: string;
+}

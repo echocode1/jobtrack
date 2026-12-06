@@ -4,7 +4,7 @@ A job application tracker: keep applications, stages, contacts, notes and follow
 
 Built as a Turborepo monorepo from the John shell: **Next.js 15** web app, **NestJS 10** API, **Prisma 6 + PostgreSQL (Neon)**, shared TypeScript packages, strict TypeScript everywhere.
 
-> Status: **foundation only.** Every layer is wired and tested; product features arrive section by section (see [Build sections](#build-sections)).
+> Status: Applications, contacts, account settings, reminders and AI cover letter drafts are implemented.
 
 ## Tech stack
 
@@ -124,8 +124,6 @@ In Render, type values as plain text **without quote marks**. Quotes are only co
 
 The Render free plan has no Pre-Deploy Command, so `start:prod` runs `prisma migrate deploy` before starting the API.
 
-## Build sections
-
 Features are added one section at a time. Each section is a self-contained `.sh` file:
 
 1. Copy the file to the repository root.
@@ -141,3 +139,11 @@ Each section follows the same recipe as CVForge: **types** (`packages/types`), t
 - API calls go through api-client hooks; components never call Axios directly.
 - Theme tokens live in `packages/ui/src/theme/theme.ts` (light and dark via MUI CSS variables).
 - Auth plugs in through `configureHttp({ getToken })` in `apps/web/src/app/providers.tsx`.
+
+## Daily follow-up reminders and cover letters
+
+The scheduled GitHub Action calls `POST /api/reminders/run` daily at 07:00 UTC. Configure `CRON_SECRET` in the API environment and set matching `CRON_SECRET` and `API_URL` repository secrets (include `/api` in the URL). Users can disable reminder emails in Settings. Each email lists due or overdue follow-ups and skips rejected applications.
+
+Set `GEMINI_API_KEY` on the API to enable cover letter drafts. `GEMINI_MODEL` defaults to `gemini-2.5-flash`. The draft uses the role and applicant supplied background and is not saved automatically.
+
+Playwright is configured for desktop and 360px phone viewports. Run against a local database only because browser tests create accounts. Install Chromium with `pnpm --filter @jobtrack/web exec playwright install chromium`, start the web and API apps, then run `pnpm --filter @jobtrack/web test:e2e`.

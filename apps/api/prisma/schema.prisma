@@ -19,6 +19,8 @@ model User {
   email     String   @unique
   name      String?
   passwordHash String
+  remindersEnabled Boolean @default(true)
+  lastReminderOn DateTime? @db.Date
   resetTokens  PasswordResetToken[]
   applications Application[]
   contacts     Contact[]

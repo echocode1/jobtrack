@@ -78,3 +78,10 @@ export const useDeleteContact = () => useTrackerMutation(api.deleteContact);
 export const useUpdateProfile = () => useMutation({ mutationFn: api.updateProfile });
 export const useChangePassword = () => useMutation({ mutationFn: api.changePassword });
 export const useDeleteAccount = () => useMutation({ mutationFn: api.deleteAccount });
+export const useReminders = () =>
+  useQuery({ queryKey: ['account', 'reminders'], queryFn: api.reminders });
+export const useSetReminders = () => useMutation({ mutationFn: api.setReminders });
+export const useCoverLetter = (id: string) =>
+  useMutation({
+    mutationFn: (input: import('@jobtrack/types').CoverLetterInput) => api.coverLetter(id, input),
+  });

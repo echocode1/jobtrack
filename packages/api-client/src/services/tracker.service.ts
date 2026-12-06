@@ -5,6 +5,8 @@ import type {
   ApplicationInput,
   AuthUser,
   ChangePasswordInput,
+  CoverLetter,
+  CoverLetterInput,
   Contact,
   ContactInput,
   Note,
@@ -43,4 +45,9 @@ export const trackerService = {
   updateProfile: (input: ProfileInput) => call<AuthUser>('patch', '/account', input),
   changePassword: (input: ChangePasswordInput) => call('post', '/account/password', input),
   deleteAccount: (password: string) => call('delete', '/account', { password }),
+  reminders: () => call<{ enabled: boolean }>('get', '/account/reminders'),
+  setReminders: (enabled: boolean) =>
+    call<{ enabled: boolean }>('patch', '/account/reminders', { enabled }),
+  coverLetter: (id: string, input: CoverLetterInput) =>
+    call<CoverLetter>('post', `/applications/${id}/cover-letter`, input),
 };

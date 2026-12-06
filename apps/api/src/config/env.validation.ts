@@ -12,6 +12,9 @@ export interface Env {
   SMTP_SECURE: boolean;
   SMTP_USER?: string;
   SMTP_PASS?: string;
+  CRON_SECRET?: string;
+  GEMINI_API_KEY?: string;
+  GEMINI_MODEL: string;
 }
 
 function optional(raw: Record<string, unknown>, key: string): string | undefined {
@@ -57,5 +60,8 @@ export function validateEnv(raw: Record<string, unknown>): Env {
     SMTP_SECURE: String(raw.SMTP_SECURE ?? '').toLowerCase() === 'true',
     SMTP_USER: optional(raw, 'SMTP_USER'),
     SMTP_PASS: optional(raw, 'SMTP_PASS'),
+    CRON_SECRET: optional(raw, 'CRON_SECRET'),
+    GEMINI_API_KEY: optional(raw, 'GEMINI_API_KEY'),
+    GEMINI_MODEL: optional(raw, 'GEMINI_MODEL') ?? 'gemini-2.5-flash',
   };
 }

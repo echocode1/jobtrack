@@ -26,6 +26,7 @@ import { ROUTES } from '@/lib/routes';
 import { formatDate } from './dates';
 import { ApplicationDialog, ContactDialog } from './dialogs';
 import { ContactCard } from './ContactCard';
+import { CoverLetterCard } from './CoverLetterCard';
 import { ConfirmDialog, PageHeader, QueryState } from './parts';
 import { STAGES } from './stages';
 
@@ -178,6 +179,9 @@ function Detail({ item }: { item: ApplicationDetail }) {
             )}
           </CardContent>
         </Card>
+      </Box>
+      <Box sx={{ mt: 2 }}>
+        <CoverLetterCard applicationId={item.id} />
       </Box>
       {dialog === 'edit' && (
         <ApplicationDialog application={item} onClose={() => setDialog(null)} />

@@ -9,10 +9,18 @@ import Dialog from '@mui/material/Dialog';
 import DialogActions from '@mui/material/DialogActions';
 import DialogContent from '@mui/material/DialogContent';
 import DialogTitle from '@mui/material/DialogTitle';
+import FormControlLabel from '@mui/material/FormControlLabel';
+import Switch from '@mui/material/Switch';
 import Stack from '@mui/material/Stack';
 import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
-import { useChangePassword, useDeleteAccount, useUpdateProfile } from '@jobtrack/api-client';
+import {
+  useChangePassword,
+  useDeleteAccount,
+  useUpdateProfile,
+  useReminders,
+  useSetReminders,
+} from '@jobtrack/api-client';
 import { useColorScheme } from '@mui/material/styles';
 import { useRouter } from 'next/navigation';
 import { useState, type FormEvent, type ReactNode } from 'react';
@@ -122,6 +130,28 @@ function Password() {
   );
 }
 
+function Reminders() {
+  const query = useReminders();
+  const save = useSetReminders();
+  return (
+    <Stack spacing={1.5} sx={{ alignItems: 'flex-start' }}>
+      <FormControlLabel
+        label="Email me when follow-ups are due"
+        control={
+          <Switch
+            checked={save.isPending ? Boolean(save.variables) : (query.data?.enabled ?? false)}
+            disabled={query.isPending}
+            onChange={(e) => save.mutate(e.target.checked)}
+          />
+        }
+      />
+      {(query.error ?? save.error) && (
+        <Alert severity="error">{(query.error ?? save.error)?.message}</Alert>
+      )}
+    </Stack>
+  );
+}
+
 function DeleteAccount() {
   const remove = useDeleteAccount();
   const { logout } = useAuth();
@@ -213,6 +243,12 @@ export function SettingsPage() {
       </SettingsCard>
       <SettingsCard title="Password" body="Use at least 8 characters.">
         <Password />
+      </SettingsCard>
+      <SettingsCard
+        title="Reminders"
+        body="One email a day, only when a follow-up is due or overdue."
+      >
+        <Reminders />
       </SettingsCard>
       <SettingsCard title="Appearance" body="Light, dark or your device setting.">
         <Appearance />

@@ -6,6 +6,7 @@ import {
   HttpCode,
   Injectable,
   Module,
+  Get,
   Patch,
   Post,
   UseGuards,
@@ -14,7 +15,7 @@ import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { Throttle } from '@nestjs/throttler';
 import type { AuthUser, ChangePasswordInput, ProfileInput } from '@jobtrack/types';
 import * as bcrypt from 'bcryptjs';
-import { IsString, MaxLength, MinLength } from 'class-validator';
+import { IsBoolean, IsString, MaxLength, MinLength } from 'class-validator';
 import { CurrentUser, JwtAuthGuard, type RequestUser } from '../auth/jwt-auth.guard';
 import { PrismaService } from '../prisma/prisma.service';
 
@@ -27,6 +28,9 @@ export class ChangePasswordDto implements ChangePasswordInput {
 }
 export class DeleteAccountDto {
   @IsString() @MaxLength(72) password!: string;
+}
+export class ReminderDto {
+  @IsBoolean() enabled!: boolean;
 }
 
 @Injectable()
@@ -54,6 +58,18 @@ export class AccountService {
     return { deleted: true };
   }
 
+  async reminders(userId: string) {
+    const user = await this.prisma.user.findUnique({
+      where: { id: userId },
+      select: { remindersEnabled: true },
+    });
+    return { enabled: user?.remindersEnabled ?? false };
+  }
+  async setReminders(userId: string, enabled: boolean) {
+    await this.prisma.user.update({ where: { id: userId }, data: { remindersEnabled: enabled } });
+    return { enabled };
+  }
+
   /** A wrong password is a 400, not a 401, so the browser is not signed out for a typo. */
   private async verify(userId: string, password: string): Promise<void> {
     const user = await this.prisma.user.findUnique({ where: { id: userId } });
@@ -75,6 +91,14 @@ export class AccountController {
   @Patch()
   update(@CurrentUser() user: RequestUser, @Body() dto: ProfileDto) {
     return this.account.updateProfile(user.id, dto);
+  }
+  @Get('reminders')
+  reminders(@CurrentUser() user: RequestUser) {
+    return this.account.reminders(user.id);
+  }
+  @Patch('reminders')
+  setReminders(@CurrentUser() user: RequestUser, @Body() dto: ReminderDto) {
+    return this.account.setReminders(user.id, dto.enabled);
   }
 
   @Throttle(STRICT)

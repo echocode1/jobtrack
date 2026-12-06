@@ -1,4 +1,5 @@
 import { AccountModule } from './account/account';
+import { RemindersModule } from './reminders/reminders';
 import { ApplicationsModule } from './applications/applications.module';
 import { ContactsModule } from './contacts/contacts';
 import { Module } from '@nestjs/common';
@@ -19,6 +20,7 @@ import { AuthModule } from './auth/auth.module';
     HealthModule,
     AuthModule,
     ApplicationsModule,
+    RemindersModule,
     ContactsModule,
     AccountModule,
     // Add feature modules here, one folder per domain (auth, applications, ...)
