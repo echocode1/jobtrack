@@ -85,6 +85,10 @@ In Render, type values as plain text **without quote marks**. Quotes are only co
 | --------------------- | ----------------------------------------------------------------- |
 | `NEXT_PUBLIC_API_URL` | API base URL, e.g. `http://localhost:4000/api` or your Render URL |
 
+## Keeping the free API awake
+
+`.github/workflows/keepalive.yml` calls `GET /api/health` every 10 minutes using the same `API_URL` secret, so the first visit after a quiet spell is not slow. Delete the file if you prefer to let the service sleep.
+
 ## Scripts
 
 | Command                        | What it does                                           |

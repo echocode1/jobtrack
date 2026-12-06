@@ -23,9 +23,10 @@ import {
 } from '@jobtrack/api-client';
 import { useColorScheme } from '@mui/material/styles';
 import { useRouter } from 'next/navigation';
-import { useState, type FormEvent, type ReactNode } from 'react';
+import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
 import { useAuth } from '@/features/auth/AuthProvider';
 import { ROUTES } from '@/lib/routes';
+import { browserAlertsOn, browserAlertsSupported, setBrowserAlerts } from './NotificationBell';
 import { PageHeader } from './parts';
 
 function SettingsCard({
@@ -82,6 +83,52 @@ function Profile() {
       <Button type="submit" variant="contained" disabled={save.isPending}>
         Save profile
       </Button>
+    </Stack>
+  );
+}
+
+function BrowserAlerts() {
+  const [on, setOn] = useState(false);
+  const [denied, setDenied] = useState(false);
+  useEffect(() => {
+    setOn(browserAlertsOn());
+    setDenied(browserAlertsSupported() && Notification.permission === 'denied');
+  }, []);
+
+  async function change(next: boolean) {
+    if (!next) {
+      setBrowserAlerts(false);
+      setOn(false);
+      return;
+    }
+    const permission = await Notification.requestPermission();
+    setDenied(permission === 'denied');
+    setBrowserAlerts(permission === 'granted');
+    setOn(permission === 'granted');
+  }
+
+  if (!browserAlertsSupported()) {
+    return (
+      <Typography variant="body2" color="text.secondary">
+        This browser does not support notifications.
+      </Typography>
+    );
+  }
+  return (
+    <Stack spacing={1} sx={{ alignItems: 'flex-start' }}>
+      <FormControlLabel
+        label="Show an alert on this device"
+        control={<Switch checked={on} onChange={(e) => void change(e.target.checked)} />}
+      />
+      <Typography variant="caption" color="text.secondary">
+        Shown once a day when you open the dashboard and a follow-up is due.
+      </Typography>
+      {denied && (
+        <Alert severity="warning">
+          Notifications are blocked for this site. Allow them in your browser's site settings, then
+          try again.
+        </Alert>
+      )}
     </Stack>
   );
 }
@@ -246,9 +293,15 @@ export function SettingsPage() {
       </SettingsCard>
       <SettingsCard
         title="Reminders"
-        body="One email a day, only when a follow-up is due or overdue."
+        body="One email a day, only when a follow-up is due or overdue. It reaches you even when the app is closed."
       >
         <Reminders />
+      </SettingsCard>
+      <SettingsCard
+        title="Alerts"
+        body="A notification on this device, besides the bell in the top bar."
+      >
+        <BrowserAlerts />
       </SettingsCard>
       <SettingsCard title="Appearance" body="Light, dark or your device setting.">
         <Appearance />

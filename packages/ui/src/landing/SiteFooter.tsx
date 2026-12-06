@@ -28,7 +28,10 @@ export function SiteFooter({
         sx={{
           display: 'grid',
           gap: 3,
-          gridTemplateColumns: { xs: 'repeat(2,minmax(0,1fr))', md: '2fr 1fr 1fr' },
+          gridTemplateColumns: {
+            xs: 'repeat(2,minmax(0,1fr))',
+            md: '2fr repeat(3, minmax(0,1fr))',
+          },
         }}
       >
         <Box sx={{ gridColumn: { xs: '1 / -1', md: 'auto' }, maxWidth: 360 }}>

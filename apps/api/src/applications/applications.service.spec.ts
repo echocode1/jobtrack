@@ -1,6 +1,6 @@
-import { NotFoundException } from '@nestjs/common';
+import { BadRequestException, NotFoundException } from '@nestjs/common';
 import type { PrismaService } from '../prisma/prisma.service';
-import { ApplicationsService } from './applications.service';
+import { ApplicationsService, MAX_NOTES } from './applications.service';
 import { toData } from './mappers';
 
 const service = (db: object) => new ApplicationsService(db as unknown as PrismaService);
@@ -14,6 +14,18 @@ describe('ApplicationsService', () => {
     ).rejects.toBeInstanceOf(NotFoundException);
     expect(count).toHaveBeenCalledWith({ where: { id: 'theirs', userId: 'me' } });
     expect(update).not.toHaveBeenCalled();
+  });
+
+  it('stops adding notes at the limit', async () => {
+    const create = jest.fn();
+    const db = {
+      application: { count: jest.fn().mockResolvedValue(1) },
+      note: { count: jest.fn().mockResolvedValue(MAX_NOTES), create },
+    };
+    await expect(service(db).addNote('me', 'a', 'one more')).rejects.toBeInstanceOf(
+      BadRequestException,
+    );
+    expect(create).not.toHaveBeenCalled();
   });
 
   it('scopes deletes to the owner', async () => {

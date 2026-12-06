@@ -8,6 +8,7 @@ import Stack from '@mui/material/Stack';
 import TextField from '@mui/material/TextField';
 import { useApplications } from '@jobtrack/api-client';
 import { useState } from 'react';
+import { downloadCsv } from './exportCsv';
 import { ApplicationRow } from './ApplicationRow';
 import { ApplicationDialog } from './dialogs';
 import { Empty, PageHeader, QueryState } from './parts';
@@ -25,9 +26,19 @@ export function ApplicationsPage() {
         title="Applications"
         body="Every role you are tracking. Open one to add notes and contacts."
         action={
-          <Button variant="contained" startIcon={<AddRounded />} onClick={() => setAdding(true)}>
-            Add application
-          </Button>
+          <Stack direction="row" spacing={1}>
+            <Button
+              variant="outlined"
+              color="secondary"
+              disabled={!query.data?.length}
+              onClick={() => query.data && downloadCsv(query.data)}
+            >
+              Export CSV
+            </Button>
+            <Button variant="contained" startIcon={<AddRounded />} onClick={() => setAdding(true)}>
+              Add application
+            </Button>
+          </Stack>
         }
       />
       <Box

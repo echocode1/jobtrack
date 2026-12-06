@@ -1,31 +1,26 @@
 'use client';
 
 import ArrowBackRounded from '@mui/icons-material/ArrowBackRounded';
+import Alert from '@mui/material/Alert';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
 import Link from '@mui/material/Link';
 import MenuItem from '@mui/material/MenuItem';
-import Paper from '@mui/material/Paper';
 import Stack from '@mui/material/Stack';
 import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
-import {
-  useAddNote,
-  useApplication,
-  useDeleteApplication,
-  useDeleteNote,
-  usePatchApplication,
-} from '@jobtrack/api-client';
+import { useApplication, useDeleteApplication, usePatchApplication } from '@jobtrack/api-client';
 import type { ApplicationDetail, Stage } from '@jobtrack/types';
 import { useParams, useRouter } from 'next/navigation';
-import { useState, type FormEvent } from 'react';
+import { useState } from 'react';
 import { ButtonLink } from '@/components/ButtonLink';
 import { ROUTES } from '@/lib/routes';
 import { formatDate } from './dates';
 import { ApplicationDialog, ContactDialog } from './dialogs';
 import { ContactCard } from './ContactCard';
+import { NotesPanel } from './NotesPanel';
 import { CoverLetterCard } from './CoverLetterCard';
 import { ConfirmDialog, PageHeader, QueryState } from './parts';
 import { STAGES } from './stages';
@@ -34,9 +29,6 @@ function Detail({ item }: { item: ApplicationDetail }) {
   const router = useRouter();
   const patch = usePatchApplication();
   const remove = useDeleteApplication();
-  const addNote = useAddNote(item.id);
-  const deleteNote = useDeleteNote();
-  const [note, setNote] = useState('');
   const [dialog, setDialog] = useState<'edit' | 'delete' | 'contact' | null>(null);
   const facts = [
     ['Location', item.location ?? 'Not set'],
@@ -44,11 +36,6 @@ function Detail({ item }: { item: ApplicationDetail }) {
     ['Date applied', formatDate(item.appliedAt)],
     ['Follow up on', formatDate(item.followUpAt)],
   ];
-
-  function saveNote(event: FormEvent) {
-    event.preventDefault();
-    if (note.trim()) addNote.mutate(note, { onSuccess: () => setNote('') });
-  }
 
   return (
     <>
@@ -66,6 +53,7 @@ function Detail({ item }: { item: ApplicationDetail }) {
           </Stack>
         }
       />
+      {patch.error && <Alert severity="error">{patch.error.message}</Alert>}
       <Box
         sx={{
           display: 'grid',
@@ -129,56 +117,7 @@ function Detail({ item }: { item: ApplicationDetail }) {
             Add contact
           </Button>
         </Stack>
-        <Card>
-          <CardContent sx={{ display: 'grid', gap: 1.5 }}>
-            <Typography variant="h3" component="h2">
-              Notes
-            </Typography>
-            <Stack component="form" onSubmit={saveNote} spacing={1} sx={{ alignItems: 'flex-end' }}>
-              <TextField
-                label="What happened?"
-                multiline
-                minRows={3}
-                value={note}
-                onChange={(e) => setNote(e.target.value)}
-                slotProps={{ htmlInput: { maxLength: 2000 } }}
-              />
-              <Button
-                type="submit"
-                variant="contained"
-                disabled={!note.trim() || addNote.isPending}
-              >
-                Add note
-              </Button>
-            </Stack>
-            {item.notes.map((n) => (
-              <Paper key={n.id} variant="sunken" sx={{ p: 1.5 }}>
-                <Typography
-                  variant="body2"
-                  sx={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}
-                >
-                  {n.body}
-                </Typography>
-                <Stack
-                  direction="row"
-                  sx={{ justifyContent: 'space-between', alignItems: 'center', mt: 1 }}
-                >
-                  <Typography variant="caption" color="text.secondary">
-                    {new Date(n.createdAt).toLocaleString()}
-                  </Typography>
-                  <Button size="small" color="secondary" onClick={() => deleteNote.mutate(n.id)}>
-                    Remove
-                  </Button>
-                </Stack>
-              </Paper>
-            ))}
-            {(addNote.error ?? deleteNote.error ?? patch.error) && (
-              <Typography color="error" variant="body2" role="alert">
-                {(addNote.error ?? deleteNote.error ?? patch.error)?.message}
-              </Typography>
-            )}
-          </CardContent>
-        </Card>
+        <NotesPanel applicationId={item.id} notes={item.notes} />
       </Box>
       <Box sx={{ mt: 2 }}>
         <CoverLetterCard applicationId={item.id} />

@@ -22,6 +22,7 @@ import { Logo, ThemeSwitch } from '@jobtrack/ui';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useState, type ReactNode } from 'react';
+import { NotificationBell } from './NotificationBell';
 import { useAuth } from '@/features/auth/AuthProvider';
 import { ROUTES } from '@/lib/routes';
 import { site } from '@/lib/site';
@@ -146,6 +147,7 @@ export function DashboardShell({ children }: { children: ReactNode }) {
             {links.find((l) => l.href !== ROUTES.dashboard && path.startsWith(l.href))?.label ??
               'Overview'}
           </Typography>
+          <NotificationBell />
           <ThemeSwitch />
         </Stack>
         <Box

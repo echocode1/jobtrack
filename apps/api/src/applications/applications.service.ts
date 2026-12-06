@@ -8,6 +8,9 @@ const LIMIT = 500;
 const MISSING = 'Application not found';
 
 /** Every query is scoped by userId, so one account can never read or change another's records. */
+/** Keep in step with the limit shown in the web app. */
+export const MAX_NOTES = 50;
+
 @Injectable()
 export class ApplicationsService {
   constructor(private readonly prisma: PrismaService) {}
@@ -61,6 +64,11 @@ export class ApplicationsService {
 
   async addNote(userId: string, applicationId: string, body: string): Promise<Note> {
     await this.own(userId, applicationId);
+    if ((await this.prisma.note.count({ where: { applicationId } })) >= MAX_NOTES) {
+      throw new BadRequestException(
+        `This application already has ${MAX_NOTES} notes. Delete one to add another.`,
+      );
+    }
     return toNote(await this.prisma.note.create({ data: { applicationId, body: body.trim() } }));
   }
 

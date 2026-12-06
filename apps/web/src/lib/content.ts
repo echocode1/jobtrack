@@ -67,4 +67,11 @@ export const footerGroups = [
       { label: 'Log in', href: '/login' },
     ],
   },
+  {
+    title: 'Legal',
+    links: [
+      { label: 'Privacy', href: '/privacy' },
+      { label: 'Terms', href: '/terms' },
+    ],
+  },
 ] as const;
