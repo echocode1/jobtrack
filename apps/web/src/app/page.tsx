@@ -35,7 +35,7 @@ export default function HomePage() {
       <main>
         <Hero
           title="Run your job search like a pipeline"
-          body="Keep every role, contact, note and follow-up in one clear workspace, from the first wishlist to the signed offer."
+          body="Track every role, draft cover letters, get follow-up reminders, and export your applications, all in one clear workspace."
           actions={
             <>
               <ButtonLink
@@ -87,7 +87,7 @@ export default function HomePage() {
       </main>
       <SiteFooter
         name={site.name}
-        summary="A job application tracker that keeps your whole search in one place."
+        summary="Track applications, draft cover letters, stay on top of follow-ups, and export your job search."
         groups={footerGroups}
         note={
           <>

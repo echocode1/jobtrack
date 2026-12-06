@@ -117,7 +117,10 @@ export function Bento() {
         </Tile>
       </Box>
       <Box sx={columns(2)}>
-        <Tile title="Follow-ups with a date" body="Know who to check back with, and when.">
+        <Tile
+          title="Follow-ups you won’t miss"
+          body="Set a date, then see what is due in the notification bell or get a daily email reminder."
+        >
           <Stack spacing={1}>
             <Row name="Kora Labs" detail="Email the recruiter" tag="Today" />
             <Row name="Tallis" detail="Ask for an update" tag="Tue" />
@@ -154,6 +157,33 @@ export function Bento() {
         >
           <Stack direction="row" useFlexGap spacing={1} sx={{ flexWrap: 'wrap' }}>
             {['Remote', 'Full-time', 'Job link', 'Salary range', 'Date applied'].map((tag) => (
+              <Chip key={tag} label={tag} variant="outlined" />
+            ))}
+          </Stack>
+        </Tile>
+      </Box>
+      <Box sx={columns(3)}>
+        <Tile
+          title="A first draft for your cover letter"
+          body="Turn a few lines about your experience into a draft you can review and copy for the role."
+        >
+          <Paper variant="sunken" sx={{ p: 1.5 }}>
+            <Typography variant="caption" color="text.secondary">
+              Cover letter draft
+            </Typography>
+            <Typography variant="body2" sx={{ mt: 0.5 }}>
+              I’m excited to bring my experience to this role…
+            </Typography>
+          </Paper>
+        </Tile>
+      </Box>
+      <Box sx={columns(3)}>
+        <Tile
+          title="Take your tracker with you"
+          body="Export your applications to CSV, including stages, dates, salary details and follow-ups."
+        >
+          <Stack direction="row" useFlexGap spacing={1} sx={{ flexWrap: 'wrap' }}>
+            {['Company', 'Role', 'Stage', 'Follow-up'].map((tag) => (
               <Chip key={tag} label={tag} variant="outlined" />
             ))}
           </Stack>

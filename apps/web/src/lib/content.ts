@@ -39,7 +39,22 @@ export const faqs = [
   {
     question: 'What can I do today?',
     answer:
-      'Track applications through every stage, keep notes and contacts, schedule follow-ups and manage your account.',
+      'Track applications through every stage, keep notes and contacts, draft a cover letter from your own experience, schedule follow-ups, and export your applications as a CSV.',
+  },
+  {
+    question: 'How do follow-up reminders work?',
+    answer:
+      'The notification bell shows due and overdue follow-ups in your dashboard. You can also turn on a once-daily email reminder in Settings, plus an optional browser alert when you open the dashboard.',
+  },
+  {
+    question: 'Can JobTrack help me write a cover letter?',
+    answer:
+      'Yes. On an application, add a few lines about your experience to get a cover-letter draft you can review and copy. The draft uses only the information you provide.',
+  },
+  {
+    question: 'Can I export my applications?',
+    answer:
+      'Yes. Use Export CSV on the Applications page to download your tracked roles, stages, dates, salary details and follow-up dates.',
   },
   {
     question: 'Which stages can an application be in?',
