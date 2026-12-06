@@ -103,6 +103,10 @@ In Render, type values as plain text **without quote marks**. Quotes are only co
 | `pnpm db:deploy`               | Apply existing migrations (production)                 |
 | `pnpm db:studio`               | Open Prisma Studio                                     |
 
+## Demo data
+
+`pnpm seed` signs in to an existing account through the API and fills it with fictional applications, notes and contacts, which is handy for screenshots. `pnpm seed:undo` removes exactly what it added. It asks for the password at a hidden prompt, or reads `JT_EMAIL`, `JT_PASSWORD` and `JT_API` from the environment. Use a test account, and delete `scripts/seed.ts` when the project goes real.
+
 ## Quality gates
 
 - **Husky:** `pre-commit` runs lint-staged (ESLint and Prettier on staged files), `commit-msg` enforces [Conventional Commits](https://www.conventionalcommits.org), and `pre-push` verifies the lockfile, regenerates the Prisma client, then runs typecheck and build.

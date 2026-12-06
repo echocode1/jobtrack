@@ -23,13 +23,19 @@ import { ApplicationRow } from './ApplicationRow';
 import { Empty, PageHeader, QueryState } from './parts';
 import { STAGES } from './stages';
 
-/** Applications added in each of the last eight weeks, oldest first. */
+/** Applications sent in each of the last eight weeks, oldest first. Wishlist roles are not counted until they are applied for. */
 function weekly(list: Application[]) {
   const week = 7 * 24 * 60 * 60 * 1000;
   const now = Date.now();
   const counts = Array<number>(8).fill(0);
   for (const item of list) {
-    const ago = Math.floor((now - new Date(item.createdAt).getTime()) / week);
+    const sent = item.appliedAt
+      ? new Date(`${item.appliedAt.slice(0, 10)}T00:00:00`).getTime()
+      : item.stage === 'WISHLIST'
+        ? null
+        : new Date(item.createdAt).getTime();
+    if (sent === null) continue;
+    const ago = Math.floor((now - sent) / week);
     if (ago >= 0 && ago < 8) counts[7 - ago] = (counts[7 - ago] ?? 0) + 1;
   }
   return counts;
@@ -123,13 +129,13 @@ function Overview({ list }: { list: Application[] }) {
             </Box>
           ))}
         </Panel>
-        <Panel title="Added in the last 8 weeks">
+        <Panel title="Applications sent per week">
           <Stack
             direction="row"
             spacing={1}
             sx={{ height: 160, alignItems: 'flex-end' }}
             role="img"
-            aria-label={`Applications added per week, oldest first: ${weeks.join(', ')}`}
+            aria-label={`Applications sent per week, oldest first: ${weeks.join(', ')}`}
           >
             {weeks.map((value, index) => (
               <Box
