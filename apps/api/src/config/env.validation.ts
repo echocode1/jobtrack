@@ -13,6 +13,9 @@ export interface Env {
   SMTP_USER?: string;
   SMTP_PASS?: string;
   CRON_SECRET?: string;
+  AI_API_KEY?: string;
+  AI_BASE_URL?: string;
+  AI_MODEL?: string;
   GEMINI_API_KEY?: string;
   GEMINI_MODEL: string;
 }
@@ -61,6 +64,9 @@ export function validateEnv(raw: Record<string, unknown>): Env {
     SMTP_USER: optional(raw, 'SMTP_USER'),
     SMTP_PASS: optional(raw, 'SMTP_PASS'),
     CRON_SECRET: optional(raw, 'CRON_SECRET'),
+    AI_API_KEY: optional(raw, 'AI_API_KEY'),
+    AI_BASE_URL: optional(raw, 'AI_BASE_URL'),
+    AI_MODEL: optional(raw, 'AI_MODEL'),
     GEMINI_API_KEY: optional(raw, 'GEMINI_API_KEY'),
     GEMINI_MODEL: optional(raw, 'GEMINI_MODEL') ?? 'gemini-2.5-flash',
   };

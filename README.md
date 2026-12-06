@@ -144,6 +144,6 @@ Each section follows the same recipe as CVForge: **types** (`packages/types`), t
 
 The scheduled GitHub Action calls `POST /api/reminders/run` daily at 07:00 UTC. Configure `CRON_SECRET` in the API environment and set matching `CRON_SECRET` and `API_URL` repository secrets (include `/api` in the URL). Users can disable reminder emails in Settings. Each email lists due or overdue follow-ups and skips rejected applications.
 
-Set `GEMINI_API_KEY` on the API to enable cover letter drafts. `GEMINI_MODEL` defaults to `gemini-2.5-flash`. The draft uses the role and applicant supplied background and is not saved automatically.
+Set `AI_API_KEY` on the API to enable cover letter drafts through Groq. `AI_BASE_URL` defaults to `https://api.groq.com/openai/v1` and `AI_MODEL` defaults to `openai/gpt-oss-20b`. Other OpenAI-compatible providers can be configured with those variables. Gemini remains available as a fallback when `AI_API_KEY` is unset, using `GEMINI_API_KEY` and `GEMINI_MODEL`. The draft uses the role and applicant supplied background and is not saved automatically.
 
 Playwright is configured for desktop and 360px phone viewports. Run against a local database only because browser tests create accounts. Install Chromium with `pnpm --filter @jobtrack/web exec playwright install chromium`, start the web and API apps, then run `pnpm --filter @jobtrack/web test:e2e`.

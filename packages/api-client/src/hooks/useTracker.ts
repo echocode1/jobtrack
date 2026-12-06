@@ -1,5 +1,10 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import type { Application, ApplicationInput, ContactInput } from '@jobtrack/types';
+import type {
+  Application,
+  ApplicationInput,
+  ContactInput,
+  CoverLetterInput,
+} from '@jobtrack/types';
 import { queryKeys } from '../query-keys';
 import { trackerService as api } from '../services/tracker.service';
 
@@ -83,5 +88,5 @@ export const useReminders = () =>
 export const useSetReminders = () => useMutation({ mutationFn: api.setReminders });
 export const useCoverLetter = (id: string) =>
   useMutation({
-    mutationFn: (input: import('@jobtrack/types').CoverLetterInput) => api.coverLetter(id, input),
+    mutationFn: (input: CoverLetterInput) => api.coverLetter(id, input),
   });
