@@ -44,7 +44,7 @@ describe('Rate limiting wiring', () => {
     expect(statuses).toEqual([200, 200, 429]);
   });
 
-  it('never throttles /health, so the keep-alive ping is always answered', async () => {
+  it('never throttles /health', async () => {
     for (let i = 0; i < 6; i++) {
       expect((await fetch(`${base}/health`)).status).toBe(200);
     }

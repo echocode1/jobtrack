@@ -7,8 +7,8 @@ export class HealthService {
   constructor(private readonly prisma: PrismaService) {}
 
   /**
-   * Liveness only. Deliberately does NOT touch the database: the keep-alive pinger calls this,
-   * and a database query on every ping would keep Neon awake and burn its free compute hours.
+   * Liveness only. Deliberately does NOT touch the database, which can keep Neon awake
+   * and use its free compute hours when queried frequently.
    */
   check(): HealthStatus {
     return {

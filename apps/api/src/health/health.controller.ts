@@ -9,7 +9,7 @@ import { HealthService } from './health.service';
 export class HealthController {
   constructor(private readonly health: HealthService) {}
 
-  /** Keep-alive target. Cheap and database-free. */
+  /** Cheap, database-free liveness check. */
   @Get()
   check() {
     return this.health.check();

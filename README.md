@@ -25,7 +25,7 @@ jobtrack/
 │  └─ api/                   NestJS backend
 │     ├─ prisma/             schema.prisma and SQL migrations
 │     └─ src/
-│        ├─ health/          GET /api/health (keep-alive), GET /api/health/db
+│        ├─ health/          GET /api/health, GET /api/health/db
 │        ├─ prisma/          PrismaService + global PrismaModule
 │        ├─ common/          response envelope + error filter
 │        └─ config/          environment validation
@@ -85,10 +85,6 @@ In Render, type values as plain text **without quote marks**. Quotes are only co
 | --------------------- | ----------------------------------------------------------------- |
 | `NEXT_PUBLIC_API_URL` | API base URL, e.g. `http://localhost:4000/api` or your Render URL |
 
-## Keeping the free API awake
-
-`.github/workflows/keepalive.yml` calls `GET /api/health` every 10 minutes using the same `API_URL` secret, so the first visit after a quiet spell is not slow. Delete the file if you prefer to let the service sleep.
-
 ## Scripts
 
 | Command                        | What it does                                           |
@@ -113,10 +109,10 @@ In Render, type values as plain text **without quote marks**. Quotes are only co
 - **CI** (`.github/workflows/ci.yml`) runs install, `db:generate`, lint, typecheck, test and build on every push to `main` and on pull requests.
 - **Tests** cover env validation, the response envelope, the error filter, the health endpoints and the rate-limit wiring.
 
-## Health endpoints and the keep-alive ping
+## Health endpoints
 
-- `GET /api/health` is liveness only. It never touches the database and is exempt from rate limiting. **Point your keep-alive pinger here.**
-- `GET /api/health/db` runs `SELECT 1` and answers 503 if Postgres is unreachable. Call it by hand, not from a pinger: a database query every few minutes keeps Neon awake and burns its free compute hours.
+- `GET /api/health` reports API liveness. It never touches the database and is exempt from rate limiting.
+- `GET /api/health/db` runs `SELECT 1` and answers 503 if Postgres is unreachable. A database query every few minutes can keep Neon awake and use its free compute hours.
 
 ## Rate limiting
 
