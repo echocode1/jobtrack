@@ -32,7 +32,6 @@ function Groups({ list }: { list: Application[] }) {
 
   return (
     <>
-      {patch.error && <Alert severity="error">{patch.error.message}</Alert>}
       {groups
         .filter((g) => g.items.length)
         .map((group) => (

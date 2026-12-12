@@ -46,7 +46,6 @@ export function ForgotPasswordPage() {
           onChange={(e) => setEmail(e.target.value)}
           required
         />
-        {forgot.error && <Alert severity="error">{forgot.error.message}</Alert>}
         <SlowServerHint active={forgot.isPending} />
         <Button type="submit" variant="contained" size="large" disabled={forgot.isPending}>
           {forgot.isPending ? 'Sending...' : 'Send reset link'}

@@ -1,5 +1,4 @@
 'use client';
-import Alert from '@mui/material/Alert';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import CircularProgress from '@mui/material/CircularProgress';
@@ -19,10 +18,8 @@ export function RequireAuth({ children }: { children: ReactNode }) {
   return (
     <Box sx={{ minHeight: '100dvh', display: 'grid', placeItems: 'center', p: 3 }}>
       {status === 'unreachable' ? (
-        <Stack spacing={2} sx={{ maxWidth: 420 }}>
-          <Alert severity="warning">
-            We could not reach the server. You are still signed in. Try again in a moment.
-          </Alert>
+        <Stack spacing={2} sx={{ alignItems: 'center' }}>
+          <CircularProgress aria-label="Waiting for the server" />
           <Button variant="contained" onClick={retry}>
             Try again
           </Button>

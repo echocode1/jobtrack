@@ -1,5 +1,4 @@
 'use client';
-import Alert from '@mui/material/Alert';
 import Button from '@mui/material/Button';
 import Stack from '@mui/material/Stack';
 import TextField from '@mui/material/TextField';
@@ -69,16 +68,10 @@ export function ResetPasswordPage() {
           helperText={mismatch ? 'The passwords do not match' : undefined}
           required
         />
-        {reset.error && <Alert severity="error">{reset.error.message}</Alert>}
         <SlowServerHint active={reset.isPending} />
         <Button type="submit" variant="contained" size="large" disabled={reset.isPending}>
           {reset.isPending ? 'Saving...' : 'Reset password'}
         </Button>
-        {reset.error && (
-          <ButtonLink href={ROUTES.forgotPassword} color="secondary">
-            Request a new link
-          </ButtonLink>
-        )}
       </Stack>
     </AuthCard>
   );

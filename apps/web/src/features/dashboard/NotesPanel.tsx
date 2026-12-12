@@ -130,11 +130,6 @@ export function NotesPanel({ applicationId, notes }: { applicationId: string; no
             <NoteItem key={n.id} note={n} onRemove={() => deleteNote.mutate(n.id)} />
           ))}
         </Box>
-        {error && (
-          <Typography color="error" variant="body2" role="alert">
-            {error.message}
-          </Typography>
-        )}
       </CardContent>
     </Card>
   );

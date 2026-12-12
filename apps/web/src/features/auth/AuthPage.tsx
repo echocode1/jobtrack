@@ -2,7 +2,6 @@
 import CheckCircleRounded from '@mui/icons-material/CheckCircleRounded';
 import VisibilityOffOutlined from '@mui/icons-material/VisibilityOffOutlined';
 import VisibilityOutlined from '@mui/icons-material/VisibilityOutlined';
-import Alert from '@mui/material/Alert';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Container from '@mui/material/Container';
@@ -47,8 +46,7 @@ export function AuthPage({ mode }: { mode: keyof typeof copy }) {
     signup = mode === 'signup';
   const { status, login, signUp } = useAuth();
   const router = useRouter();
-  const [error, setError] = useState<string | null>(null),
-    [busy, setBusy] = useState(false),
+  const [busy, setBusy] = useState(false),
     [visible, setVisible] = useState(false);
   useEffect(() => {
     if (status === 'authenticated') router.replace(ROUTES.dashboard);
@@ -56,7 +54,6 @@ export function AuthPage({ mode }: { mode: keyof typeof copy }) {
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const f = new FormData(e.currentTarget);
-    setError(null);
     setBusy(true);
     try {
       if (signup)
@@ -66,8 +63,7 @@ export function AuthPage({ mode }: { mode: keyof typeof copy }) {
           name: String(f.get('name') ?? ''),
         });
       else await login({ email: String(f.get('email')), password: String(f.get('password')) });
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Something went wrong. Try again.');
+    } catch {
       setBusy(false);
     }
   }
@@ -148,7 +144,6 @@ export function AuthPage({ mode }: { mode: keyof typeof copy }) {
                 Forgot password?
               </Link>
             )}
-            {error && <Alert severity="error">{error}</Alert>}
             <SlowServerHint active={busy} />
             <Button
               type="submit"

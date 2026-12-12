@@ -12,6 +12,14 @@ export class ApiRequestError extends Error {
     this.name = 'ApiRequestError';
   }
 }
+export function isServerUnavailable(error: unknown): error is ApiRequestError {
+  return error instanceof ApiRequestError && (error.statusCode === 0 || error.statusCode >= 500);
+}
+
+function notifyApiError(error: ApiRequestError) {
+  if (typeof window === 'undefined') return;
+  window.dispatchEvent(new CustomEvent('jobtrack:api-error', { detail: error }));
+}
 export interface HttpOptions {
   baseURL?: string;
   getToken?: () => string | null;
@@ -59,12 +67,14 @@ export function createHttp({ baseURL, getToken, onUnauthorized }: HttpOptions = 
 
   http.interceptors.request.use((config) => {
     if (!url) {
-      throw new ApiRequestError(
+      const requestError = new ApiRequestError(
         'This website has no API address. Set NEXT_PUBLIC_API_URL in the hosting settings and redeploy.',
         0,
         undefined,
         'API_URL_MISSING',
       );
+      notifyApiError(requestError);
+      throw requestError;
     }
     const token = getToken?.();
     if (token) config.headers.Authorization = `Bearer ${token}`;
@@ -76,7 +86,9 @@ export function createHttp({ baseURL, getToken, onUnauthorized }: HttpOptions = 
     (error: unknown) => {
       if (axios.isAxiosError<ApiError>(error)) {
         if (error.response?.status === 401 && getToken?.()) onUnauthorized?.();
-        throw toRequestError(error, url);
+        const requestError = toRequestError(error, url);
+        notifyApiError(requestError);
+        throw requestError;
       }
       throw error;
     },

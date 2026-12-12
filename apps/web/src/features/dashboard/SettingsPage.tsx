@@ -78,7 +78,6 @@ function Profile() {
         slotProps={{ htmlInput: { maxLength: 80 } }}
       />
       <TextField label="Email" value={user?.email ?? ''} disabled />
-      {save.error && <Alert severity="error">{save.error.message}</Alert>}
       {save.isSuccess && <Alert severity="success">Profile saved</Alert>}
       <Button type="submit" variant="contained" disabled={save.isPending}>
         Save profile
@@ -168,7 +167,6 @@ function Password() {
         required
         slotProps={{ htmlInput: { minLength: 8, maxLength: 72 } }}
       />
-      {change.error && <Alert severity="error">{change.error.message}</Alert>}
       {change.isSuccess && <Alert severity="success">Password changed</Alert>}
       <Button type="submit" variant="contained" disabled={change.isPending}>
         Change password
@@ -192,9 +190,6 @@ function Reminders() {
           />
         }
       />
-      {(query.error ?? save.error) && (
-        <Alert severity="error">{(query.error ?? save.error)?.message}</Alert>
-      )}
     </Stack>
   );
 }
@@ -234,11 +229,6 @@ function DeleteAccount() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
             />
-            {remove.error && (
-              <Alert severity="error" sx={{ mt: 2 }}>
-                {remove.error.message}
-              </Alert>
-            )}
           </DialogContent>
           <DialogActions>
             <Button color="secondary" onClick={() => setOpen(false)}>

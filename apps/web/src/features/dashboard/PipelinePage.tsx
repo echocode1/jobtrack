@@ -37,7 +37,6 @@ function Board({ list }: { list: Application[] }) {
 
   return (
     <>
-      {patch.error && <Alert severity="error">The move was not saved. {patch.error.message}</Alert>}
       <Box
         sx={{
           display: 'grid',

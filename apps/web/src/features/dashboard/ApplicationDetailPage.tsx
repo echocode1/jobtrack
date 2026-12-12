@@ -53,7 +53,6 @@ function Detail({ item }: { item: ApplicationDetail }) {
           </Stack>
         }
       />
-      {patch.error && <Alert severity="error">{patch.error.message}</Alert>}
       <Box
         sx={{
           display: 'grid',

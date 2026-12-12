@@ -41,7 +41,6 @@ export function CoverLetterCard({ applicationId }: { applicationId: string }) {
             {write.isPending ? 'Writing...' : 'Write cover letter'}
           </Button>
         </Stack>
-        {write.error && <Alert severity="error">{write.error.message}</Alert>}
         {write.data && (
           <>
             <TextField

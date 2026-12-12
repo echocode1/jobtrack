@@ -89,16 +89,9 @@ export function QueryState<T>({
   if (query.data !== undefined) return <>{children(query.data)}</>;
   if (query.error) {
     return (
-      <Alert
-        severity="error"
-        action={
-          <Button color="inherit" onClick={() => query.refetch()}>
-            Try again
-          </Button>
-        }
-      >
-        {query.error.message}
-      </Alert>
+      <Button variant="outlined" onClick={() => query.refetch()}>
+        Try again
+      </Button>
     );
   }
   return (
@@ -117,7 +110,6 @@ export function ConfirmDialog({
   body,
   confirmLabel,
   busy,
-  error,
   onConfirm,
   onClose,
 }: {
@@ -135,11 +127,6 @@ export function ConfirmDialog({
       <DialogTitle>{title}</DialogTitle>
       <DialogContent>
         <Typography variant="body2">{body}</Typography>
-        {error && (
-          <Alert severity="error" sx={{ mt: 2 }}>
-            {error.message}
-          </Alert>
-        )}
       </DialogContent>
       <DialogActions>
         <Button color="secondary" onClick={onClose}>

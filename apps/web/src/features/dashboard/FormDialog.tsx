@@ -1,6 +1,5 @@
 'use client';
 
-import Alert from '@mui/material/Alert';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Dialog from '@mui/material/Dialog';
@@ -86,11 +85,6 @@ export function FormDialog({
               </TextField>
             ))}
           </Box>
-          {error && (
-            <Alert severity="error" sx={{ mt: 2 }}>
-              {error.message}
-            </Alert>
-          )}
         </DialogContent>
         <DialogActions>
           <Button color="secondary" onClick={onClose}>
