@@ -12,7 +12,7 @@ export class ApiRequestError extends Error {
     this.name = 'ApiRequestError';
   }
 }
-export function isServerUnavailable(error: unknown): error is ApiRequestError {
+export function isServerUnavailable(error: unknown): boolean {
   return error instanceof ApiRequestError && (error.statusCode === 0 || error.statusCode >= 500);
 }
 
